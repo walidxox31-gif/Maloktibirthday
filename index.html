@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى ملاكي "قمر" 🌙✨</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;min-height:100vh;background:linear-gradient(145deg,#eb766a,#d95a4e);color:#4a353b}
+body.open{background:linear-gradient(180deg,#fff5f8,#ffeef2,#fffaf3)}
+#lock{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;color:#fff}
+h2{font-size:1.45rem;margin-bottom:6px}
+p.sub{font-size:.95rem;opacity:.95;margin-bottom:20px}
+.boxes{display:flex;gap:10px;margin-bottom:22px;direction:ltr}
+.box{width:46px;height:52px;border:2px solid #fff;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;color:#fff}
+.box.on{background:#fff;color:#d95a4e}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:12px;direction:ltr;margin-bottom:14px}
+.btn{width:64px;height:64px;border-radius:50%;border:0;background:#fff;color:#d95a4e;font-size:1.35rem;font-weight:700;cursor:pointer;touch-action:manipulation}
+.btn:active{transform:scale(.92);background:#ffe6e3}
+#msg{min-height:22px;font-size:.92rem;font-weight:700;color:#fff3c4}
+#gift{display:none;max-width:680px;margin:0 auto;padding:24px 16px 50px}
+.card{background:#fff;border:2px solid #ffd1df;border-radius:22px;padding:22px 18px;margin-bottom:18px;text-align:center}
+.card h1{color:#d6336c;font-size:1.65rem;margin-bottom:10px}
+.card p,.poem{line-height:2;font-size:1.05rem}
+.poem-box{background:#fffdf9;border:2px solid #f3d5b5;border-radius:22px;padding:22px 18px;text-align:center}
+.poem-box h3{color:#c92a63;margin-bottom:12px}
+.stanza{padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed #ebd2b7}
+.stanza:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <h2>🍀 ENTER A PASSCODE 🌙</h2>
+  <p class="sub">أدخلي الرمز السري لفتح مفاجأة عيد ميلادكِ يا قمر ✨</p>
+  <div class="boxes">
+    <div class="box" id="b0"></div>
+    <div class="box" id="b1"></div>
+    <div class="box" id="b2"></div>
+    <div class="box" id="b3"></div>
+    <div class="box" id="b4"></div>
+  </div>
+  <div class="pad">
+    <button type="button" class="btn" onclick="press('1')">1</button>
+    <button type="button" class="btn" onclick="press('2')">2</button>
+    <button type="button" class="btn" onclick="press('3')">3</button>
+    <button type="button" class="btn" onclick="press('4')">4</button>
+    <button type="button" class="btn" onclick="press('5')">5</button>
+    <button type="button" class="btn" onclick="press('6')">6</button>
+    <button type="button" class="btn" onclick="press('7')">7</button>
+    <button type="button" class="btn" onclick="press('8')">8</button>
+    <button type="button" class="btn" onclick="press('9')">9</button>
+    <button type="button" class="btn" onclick="clr()">C</button>
+    <button type="button" class="btn" onclick="press('0')">0</button>
+    <button type="button" class="btn" onclick="back()">⌫</button>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<div id="gift">
+  <div class="card">
+    <h1>عيد سعيد لكِ يا ملاكي العزيز 🌙💖</h1>
+    <p>
+      كل عام وأنتِ قمري الذي يضيء أيامي، واليوم تكتمل 18 سنة من عمركِ الجميل في تونس الخضراء.
+      أنتِ ملاكي وقَمري، ومن وقفتِ معي في السراء والضراء بقلبٍ صافٍ وحضورٍ غالٍ. 🎂🐱🪴📚
+    </p>
+  </div>
+  <div class="poem-box">
+    <h3>📜 قصيدة مهداة إلى ملاكي "قمر" 📜</h3>
+    <div class="poem">
+      <div class="stanza">
+        يا "ملاكُ" يا نبضَ السطورِ ويا "قمرْ"<br>
+        يا مَن وقفتِ إلى جانبي في العُسرِ واليُسرْ<br>
+        ثمانيةَ عشرَ ربيعاً أزهرَتْ فيكِ الهناءْ<br>
+        نُورٌ تهادى من تُونسٍ، خضراءَ في العلياءْ
+      </div>
+      <div class="stanza">
+        في حِجرِكِ "الليتوسُ" يَنمو صامِتاً ومُزْهِرا<br>
+        كالحجرِ يبدو ظاهراً، والقلبُ فيهِ أزهرا<br>
+        تُشبهُكِ في صبرِكِ، وفي رِقّةٍ لا تَنكسرْ<br>
+        وقِطاطُكِ الوَدِيعَةُ تَغفو على كُتُبِ السَّمَرْ
+      </div>
+      <div class="stanza">
+        يا "ملاكُ" يا "قمرَ" الليالي المُشرِقَةْ<br>
+        في السَّرّاءِ كُنتِ فَرْحَتي، وفي الضَّرّاءِ سَنَدي<br>
+        اليومَ تَبلُغينَ الثامِنَةَ عَشَرَةَ بِبَهاءْ<br>
+        كُلَّ عامٍ وأنتِ "ملاكُ" القَلبِ، يا أَغلى "قمرْ"
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var code="",secret="44208";
+function draw(){
+  for(var i=0;i<5;i++){
+    var d=document.getElementById("b"+i);
+    d.textContent=i<code.length?"♥":"";
+    d.className=i<code.length?"box on":"box";
+  }
+}
+function press(n){
+  if(code.length>=5)return;
+  code+=n;
+  document.getElementById("msg").textContent="";
+  draw();
+  if(code.length===5){
+    if(code===secret){
+      document.getElementById("lock").style.display="none";
+      document.body.className="open";
+      document.getElementById("gift").style.display="block";
+    }else{
+      document.getElementById("msg").textContent="الرمز غير صحيح، جربي مرة أخرى 🌙";
+      setTimeout(clr,450);
+    }
+  }
+}
+function back(){code=code.slice(0,-1);document.getElementById("msg").textContent="";draw();}
+function clr(){code="";document.getElementById("msg").textContent="";draw();}
+</script>
+</body>
+</html>
