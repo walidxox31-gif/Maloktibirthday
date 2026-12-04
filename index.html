@@ -18,10 +18,20 @@ p.sub{font-size:.95rem;opacity:.95;margin-bottom:20px}
 .btn{width:64px;height:64px;border-radius:50%;border:0;background:#fff;color:#d95a4e;font-size:1.35rem;font-weight:700;cursor:pointer;touch-action:manipulation}
 .btn:active{transform:scale(.92);background:#ffe6e3}
 #msg{min-height:22px;font-size:.92rem;font-weight:700;color:#fff3c4}
+
 #gift{display:none;max-width:680px;margin:0 auto;padding:24px 16px 60px;position:relative}
 .card{background:#fff;border:2px solid #ffd1df;border-radius:22px;padding:22px 18px;margin-bottom:18px;text-align:center;box-shadow:0 8px 24px rgba(214,51,108,.07)}
 .card h1{color:#d6336c;font-size:1.6rem;margin-bottom:10px}
 .card p,.poem{line-height:2;font-size:1.05rem}
+
+/* مشغل الصوت التفاعلي */
+.audio-control{background:#fff0f4;border:2px solid #f7b2c7;border-radius:18px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 4px 12px rgba(214,51,108,.05)}
+.audio-info{display:flex;align-items:center;gap:10px;text-align:right}
+.audio-title{font-size:.92rem;font-weight:700;color:#c92a63}
+.audio-sub{font-size:.78rem;color:#7a4b59}
+.audio-btn{background:#d6336c;border:0;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:transform .15s}
+.audio-btn:active{transform:scale(.92)}
+
 .interactive-box{background:#fff9fb;border:2px solid #f7c6d7;border-radius:22px;padding:20px 16px;margin-bottom:18px;text-align:center}
 .interactive-box h3{color:#c92a63;margin-bottom:8px;font-size:1.15rem}
 .lithops-stage{margin:12px auto;padding:14px;border-radius:18px;background:#fff;border:1.5px dashed #f0b6c8;max-width:440px}
@@ -37,6 +47,7 @@ p.sub{font-size:.95rem;opacity:.95;margin-bottom:20px}
 .candle-btn{border:0;background:linear-gradient(135deg,#ff758f,#ff4d6d);color:#fff;padding:10px 20px;border-radius:14px;font-size:.98rem;font-weight:700;cursor:pointer}
 .candle-btn:active{transform:scale(.96)}
 #candle-status{margin-top:10px;font-size:.96rem;color:#c92a63;font-weight:700;min-height:24px}
+
 .poem-box{background:#fffdf9;border:2px solid #f3d5b5;border-radius:22px;padding:22px 18px;text-align:center}
 .poem-box h3{color:#c92a63;margin-bottom:12px}
 .stanza{padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed #ebd2b7}
@@ -49,6 +60,12 @@ p.sub{font-size:.95rem;opacity:.95;margin-bottom:20px}
 </style>
 </head>
 <body>
+
+<!-- مشغّل الصوت المخفي بالخلفية -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  <!-- ملاحظة: يمكنك استبدال هذا الرابط برابط مباشر لـ "يا نجوم الليل ضواوية" بصيغة mp3 إذا توفر لديك -->
+</audio>
 
 <div id="lock">
   <h2>🍀 ENTER A PASSCODE 🌙</h2>
@@ -78,6 +95,18 @@ p.sub{font-size:.95rem;opacity:.95;margin-bottom:20px}
 </div>
 
 <div id="gift">
+  <!-- مشغّل الموسيقى الظاهر -->
+  <div class="audio-control">
+    <div class="audio-info">
+      <span style="font-size:1.6rem">🎵</span>
+      <div>
+        <div class="audio-title">يا نجوم الليل ضواوية ✨🌙</div>
+        <div class="audio-sub">موسيقى الخلفية ترافق عيد ميلادكِ الثامن عشر</div>
+      </div>
+    </div>
+    <button class="audio-btn" id="playBtn" onclick="toggleMusic()">🔊</button>
+  </div>
+
   <div class="card">
     <h1>عيد سعيد لكِ يا ملاكي العزيز 🌙💖</h1>
     <p>
@@ -123,7 +152,7 @@ p.sub{font-size:.95rem;opacity:.95;margin-bottom:20px}
         وقِطاطُكِ الوَدِيعَةُ تَغفو على كُتُبِ السَّمَرْ
       </div>
       <div class="stanza">
-        يا "ملاكُ" يا "قمرَ" الليالي المُشرِقَةْ<br>
+        يا "ملاكُ" يا "قمرَ" الليالي المُشرِقَة| <br>
         في السَّرّاءِ كُنتِ فَرْحَتي، وفي الضَّرّاءِ سَنَدي<br>
         اليومَ تَبلُغينَ الثامِنَةَ عَشَرَةَ بِبَهاءْ<br>
         كُلَّ عامٍ وأنتِ "ملاكُ" القَلبِ، يا أَغلى "قمرْ"
@@ -139,6 +168,10 @@ var notes={
   lithops:"🪴 مثل الليتوس، تبدين هادئة ومتماسكة في الخارج، وفي داخلكِ زهرة نادرة لا تشبه أحداً.",
   books:"📚 في كل صفحة كتاب تقرئينها أرى ذكاءكِ وعمقكِ، وأتمنى أن تظل صفحات عمركِ مليئة بالجمال."
 };
+
+var audio = document.getElementById("bgMusic");
+var playBtn = document.getElementById("playBtn");
+
 function draw(){
   for(var i=0;i<5;i++){
     var d=document.getElementById("b"+i);
@@ -160,6 +193,13 @@ function press(n){
       icon.textContent="🌸🪴✨";
       icon.className="lithops-icon bloom";
       spawnSparkles(18);
+      
+      // تشغيل الموسيقى تلقائياً عند فتح القفل
+      audio.play().then(function(){
+        playBtn.textContent = "🔊";
+      }).catch(function(e){
+        console.log("Audio play deferred", e);
+      });
     }else{
       document.getElementById("msg").textContent="الرمز غير صحيح، جربي مرة أخرى 🌙";
       setTimeout(clr,450);
@@ -168,6 +208,17 @@ function press(n){
 }
 function back(){code=code.slice(0,-1);document.getElementById("msg").textContent="";draw();}
 function clr(){code="";document.getElementById("msg").textContent="";draw();}
+
+function toggleMusic(){
+  if(audio.paused){
+    audio.play();
+    playBtn.textContent = "🔊";
+  }else{
+    audio.pause();
+    playBtn.textContent = "🔇";
+  }
+}
+
 function showSecret(key){
   var keys=["cat","lithops","books"];
   for(var i=0;i<keys.length;i++){
@@ -202,3 +253,4 @@ function spawnSparkles(count){
 </script>
 </body>
 </html>
+
